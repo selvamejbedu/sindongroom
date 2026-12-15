@@ -109,7 +109,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="닫기"
-          className="p-1.5 rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
+          className="p-1.5 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -118,7 +118,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       {/* Content */}
       <form onSubmit={handleSave} className="p-6 space-y-5">
         {currentUser.email && (
-          <div className="p-3.5 rounded-[16px] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] flex items-center gap-3">
+          <div className="p-3.5 rounded-[8px] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] flex items-center gap-3">
             <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
               <path
                 fill="#4285F4"

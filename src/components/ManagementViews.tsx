@@ -114,7 +114,7 @@ export const MonthlyCalendarView: React.FC<{
     <div className="glass-panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-[var(--glass-divider)]">
         <div>
-          <h2 className="text-base font-bold text-[var(--text-primary)]">월간 특별실 예약 달력</h2>
+          <h2 className="doc-heading text-lg sm:text-xl font-semibold text-[var(--text-primary)]">월간 특별실 예약 달력</h2>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
             전체보기 또는 특별실별 필터를 선택해 예약 분포를 확인하고, 날짜 클릭 시 해당 일자 시간표로 이동합니다.
           </p>
@@ -125,18 +125,18 @@ export const MonthlyCalendarView: React.FC<{
               type="button"
               onClick={handlePrevMonth}
               aria-label="이전 달"
-              className="p-2 rounded-[12px] border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="p-1.5 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-3 text-sm font-bold text-[var(--text-primary)] tabular-nums">
+            <span className="px-2.5 text-sm font-semibold text-[var(--text-primary)] tabular-nums">
               {year}년 {month}월
             </span>
             <button
               type="button"
               onClick={handleNextMonth}
               aria-label="다음 달"
-              className="p-2 rounded-[12px] border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="p-1.5 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -147,7 +147,7 @@ export const MonthlyCalendarView: React.FC<{
                 setYear(t[0]);
                 setMonth(t[1]);
               }}
-              className="px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] rounded-[12px] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 text-xs font-medium text-[var(--accent-primary)] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] rounded-[6px] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] transition-colors cursor-pointer"
             >
               오늘이 속한 달
             </button>
@@ -174,16 +174,16 @@ export const MonthlyCalendarView: React.FC<{
 
       {/* Special Room Filter Bar */}
       {activeRooms.length > 0 && (
-        <div className="px-5 sm:px-6 py-3 bg-[var(--glass-surface-subtle)] border-b border-[var(--glass-divider)] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-5 sm:px-6 py-2.5 bg-[var(--glass-surface-subtle)] border-b border-[var(--glass-divider)] flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold text-[var(--text-secondary)] mr-1.5">특별실 필터:</span>
+            <span className="text-xs font-semibold text-[var(--text-muted)] mr-1">특별실 필터</span>
             <button
               type="button"
               onClick={() => setRoomFilter('all')}
-              className={`px-3 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer spatial-press whitespace-nowrap ${
+              className={`px-3 py-1 rounded-[6px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeRoomFilter === 'all'
-                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)] border border-white/20'
-                  : 'bg-[var(--bg-surface-2)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] font-semibold'
+                  : 'bg-[var(--bg-canvas)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
               }`}
             >
               전체보기
@@ -196,10 +196,10 @@ export const MonthlyCalendarView: React.FC<{
                   key={room.id}
                   type="button"
                   onClick={() => setRoomFilter(room.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer spatial-press ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[34px] sm:min-h-0 rounded-[6px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? `${c.bg} ${c.border} ${c.text} shadow-xs font-extrabold border-2`
-                      : 'bg-[var(--glass-surface-elevated)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? `${c.bg} ${c.border} ${c.text} font-semibold border ring-1 ring-current/20`
+                      : 'bg-[var(--bg-canvas)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
                   }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${c.badgeBg}`} />
@@ -213,7 +213,7 @@ export const MonthlyCalendarView: React.FC<{
             <button
               type="button"
               onClick={() => setRoomFilter('all')}
-              className="text-xs font-semibold text-[var(--accent-primary)] hover:underline cursor-pointer"
+              className="text-xs font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
             >
               전체보기로 초기화
             </button>
@@ -253,15 +253,15 @@ export const MonthlyCalendarView: React.FC<{
             <div
               key={cell.date}
               onClick={() => onSelectDateToTimetable(cell.date)}
-              className={`min-h-[116px] p-2 sm:p-2.5 transition-colors cursor-pointer hover:bg-[var(--glass-surface-hover)] calendar-day-cell ${
+              className={`min-h-[116px] p-2 sm:p-2.5 transition-colors cursor-pointer hover:bg-[var(--glass-surface-subtle)] calendar-day-cell ${
                 !cell.isCurrentMonth ? 'bg-[var(--glass-surface-subtle)] opacity-45' : ''
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span
-                  className={`inline-flex items-center justify-center w-6 h-6 text-xs font-bold rounded-[8px] tabular-nums ${
+                  className={`inline-flex items-center justify-center w-6 h-6 text-xs font-semibold rounded-[6px] tabular-nums ${
                     cell.isToday
-                      ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)]'
+                      ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)]'
                       : cell.isWeekend
                       ? 'text-[var(--text-muted)]'
                       : 'text-[var(--text-primary)]'
@@ -270,7 +270,7 @@ export const MonthlyCalendarView: React.FC<{
                   {cell.dayNumber}
                 </span>
                 {dayRes.length > 0 && (
-                  <span className="text-[11px] font-bold text-[var(--accent-primary)] tabular-nums">
+                  <span className="text-[11px] font-semibold text-[var(--accent-primary)] tabular-nums">
                     {dayRes.length}건
                   </span>
                 )}
@@ -288,15 +288,15 @@ export const MonthlyCalendarView: React.FC<{
                         onClickReservation(r);
                       }}
                       title={`${r.roomName} · ${periodLabel} (${r.classLabel})`}
-                      className={`px-1.5 py-1 rounded-[10px] border font-bold calendar-day-badge hover:opacity-90 transition-all ${c.bg} ${c.border} ${c.text}`}
+                      className={`px-1.5 py-1 rounded-[5px] border font-semibold calendar-day-badge hover:opacity-90 transition-opacity ${c.bg} ${c.border} ${c.text}`}
                     >
                       <div className="flex items-center justify-between gap-1 leading-tight">
-                        <span className="font-extrabold truncate text-xs">{r.roomName}</span>
-                        <span className="shrink-0 font-bold tabular-nums text-[10px] opacity-95">
+                        <span className="font-bold truncate text-xs">{r.roomName}</span>
+                        <span className="shrink-0 font-semibold tabular-nums text-[10px] opacity-95">
                           {periodLabel}
                         </span>
                       </div>
-                      <div className="text-[11px] font-extrabold truncate leading-tight mt-0.5 opacity-95">
+                      <div className="text-[11px] font-semibold truncate leading-tight mt-0.5 opacity-95">
                         {r.classLabel}
                       </div>
                     </div>
@@ -390,7 +390,7 @@ export const SemesterCalendarView: React.FC<{
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-[var(--glass-divider)]">
         <div>
-          <h2 className="text-base font-bold text-[var(--text-primary)] tabular-nums">
+          <h2 className="doc-heading text-lg sm:text-xl font-semibold text-[var(--text-primary)] tabular-nums">
             {schoolYear}학년도 {semester}학기 특별실 예약 달력
           </h2>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -401,14 +401,14 @@ export const SemesterCalendarView: React.FC<{
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Semester Selector Pill (1학기 vs 2학기) */}
-          <div className="flex items-center p-1 bg-[var(--glass-surface-subtle)] border border-[var(--glass-border-strong)] rounded-[16px] text-xs font-bold gap-1">
+          {/* Semester Selector (1학기 vs 2학기) */}
+          <div className="flex items-center p-0.5 bg-[var(--glass-surface-subtle)] border border-[var(--glass-border)] rounded-[8px] text-xs font-medium gap-0.5">
             <button
               type="button"
               onClick={() => setSemester(1)}
-              className={`px-3 py-1.5 rounded-[12px] transition-all cursor-pointer tabular-nums whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-[6px] transition-colors cursor-pointer tabular-nums whitespace-nowrap ${
                 semester === 1
-                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)] font-extrabold'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] font-semibold'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -417,9 +417,9 @@ export const SemesterCalendarView: React.FC<{
             <button
               type="button"
               onClick={() => setSemester(2)}
-              className={`px-3 py-1.5 rounded-[12px] transition-all cursor-pointer tabular-nums whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-[6px] transition-colors cursor-pointer tabular-nums whitespace-nowrap ${
                 semester === 2
-                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)] font-extrabold'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] font-semibold'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -432,19 +432,19 @@ export const SemesterCalendarView: React.FC<{
             <button
               type="button"
               onClick={() => setSchoolYear((y) => y - 1)}
-              className="p-1.5 rounded-[10px] border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="p-1.5 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] transition-colors cursor-pointer"
               title="이전 학년도"
               aria-label="이전 학년도"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-2 text-xs font-bold text-[var(--text-primary)] tabular-nums">
+            <span className="px-2 text-xs font-semibold text-[var(--text-primary)] tabular-nums">
               {schoolYear}학년도
             </span>
             <button
               type="button"
               onClick={() => setSchoolYear((y) => y + 1)}
-              className="p-1.5 rounded-[10px] border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="p-1.5 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] transition-colors cursor-pointer"
               title="다음 학년도"
               aria-label="다음 학년도"
             >
@@ -476,16 +476,16 @@ export const SemesterCalendarView: React.FC<{
       {activeRooms.length > 0 && (
         <div className="px-5 sm:px-6 py-2.5 bg-[var(--glass-surface-subtle)] border-b border-[var(--glass-divider)] flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold text-[var(--text-secondary)] mr-1.5">
-              특별실 필터:
+            <span className="text-xs font-semibold text-[var(--text-muted)] mr-1">
+              특별실 필터
             </span>
             <button
               type="button"
               onClick={() => setRoomFilter('all')}
-              className={`px-3 py-1 rounded-[12px] text-xs font-bold transition-all cursor-pointer spatial-press whitespace-nowrap ${
+              className={`px-3 py-1 rounded-[6px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeRoomFilter === 'all'
-                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)] border border-white/20'
-                  : 'bg-[var(--bg-surface-2)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] font-semibold'
+                  : 'bg-[var(--bg-canvas)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
               }`}
             >
               전체보기
@@ -498,10 +498,10 @@ export const SemesterCalendarView: React.FC<{
                   key={room.id}
                   type="button"
                   onClick={() => setRoomFilter(room.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[12px] text-xs font-bold transition-all cursor-pointer spatial-press ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[34px] sm:min-h-0 rounded-[6px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? `${c.bg} ${c.border} ${c.text} shadow-xs font-extrabold border-2`
-                      : 'bg-[var(--glass-surface-elevated)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? `${c.bg} ${c.border} ${c.text} font-semibold border ring-1 ring-current/20`
+                      : 'bg-[var(--bg-canvas)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
                   }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${c.badgeBg}`} />
@@ -515,7 +515,7 @@ export const SemesterCalendarView: React.FC<{
             <button
               type="button"
               onClick={() => setRoomFilter('all')}
-              className="text-xs font-semibold text-[var(--accent-primary)] hover:underline cursor-pointer"
+              className="text-xs font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
             >
               전체보기로 초기화
             </button>
@@ -575,19 +575,19 @@ const SemesterMonthBlock: React.FC<{
   }, [reservations, activeRoomFilter, year, month]);
 
   return (
-    <div className="glass-panel-subtle p-4 flex flex-col">
-      {/* Month Card Title */}
-      <div className="flex items-center justify-between pb-3 border-b border-[var(--glass-divider)] mb-2">
-        <h3 className="text-sm font-extrabold text-[var(--text-primary)] tracking-tight tabular-nums">
+    <div className="bg-[var(--bg-canvas)] border border-[var(--glass-border)] rounded-[8px] p-4 flex flex-col">
+      {/* Month Header with Clean Unboxed Count Metadata */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-[var(--glass-divider)] mb-2">
+        <h3 className="text-sm font-bold text-[var(--text-primary)] tracking-tight tabular-nums">
           {title}
         </h3>
-        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-soft-border)] tabular-nums">
+        <span className="text-xs font-semibold text-[var(--accent-primary)] tabular-nums">
           총 {monthTotalCount}건 예약
         </span>
       </div>
 
       {/* Weekday Header */}
-      <div className="grid grid-cols-7 border-b border-[var(--glass-divider)] pb-1.5 mb-1.5 text-center text-[11px] font-semibold">
+      <div className="grid grid-cols-7 border-b border-[var(--glass-divider)] pb-1.5 mb-1.5 text-center text-[11px] font-medium">
         {KOR_WEEKDAYS.map((day, idx) => (
           <div
             key={day}
@@ -604,7 +604,7 @@ const SemesterMonthBlock: React.FC<{
         ))}
       </div>
 
-      {/* Grid of days */}
+      {/* Quiet Paper Grid of Days */}
       <div className="grid grid-cols-7 gap-1 flex-1">
         {cells.map((cell) => {
           const dayRes = cell.isCurrentMonth
@@ -624,10 +624,10 @@ const SemesterMonthBlock: React.FC<{
                   onSelectDateToTimetable(cell.date);
                 }
               }}
-              className={`min-h-[72px] p-0.5 sm:p-1 rounded-[12px] border flex flex-col transition-all calendar-day-cell ${
+              className={`min-h-[72px] p-1 rounded-[6px] flex flex-col transition-colors calendar-day-cell ${
                 !cell.isCurrentMonth
-                  ? 'opacity-20 border-transparent bg-transparent pointer-events-none'
-                  : 'bg-[var(--glass-surface-elevated)] border-[var(--glass-border-strong)] hover:border-[var(--accent-primary)] hover:shadow-xs cursor-pointer'
+                  ? 'opacity-20 pointer-events-none'
+                  : 'bg-[var(--glass-surface-subtle)]/65 hover:bg-[var(--glass-surface-hover)] cursor-pointer'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -902,7 +902,7 @@ export const ReservationListView: React.FC<{
     <div className="glass-panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-[var(--glass-divider)]">
         <div>
-          <h2 className="text-base font-bold text-[var(--text-primary)]">{title}</h2>
+          <h2 className="doc-heading text-lg sm:text-xl font-semibold text-[var(--text-primary)]">{title}</h2>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">{subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -1103,51 +1103,51 @@ export const ReservationListView: React.FC<{
                     </td>
                     <td className="py-3 px-4 text-[var(--text-muted)] whitespace-nowrap">
                       {r.recurrenceSummary ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-primary)] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] px-2 py-0.5 rounded-[8px]">
-                          <Repeat className="w-3 h-3" />
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)]">
+                          <Repeat className="w-3 h-3 shrink-0" />
                           {r.recurrenceSummary}
                         </span>
                       ) : (
-                        <span className="text-[11px] text-[var(--text-muted)]">단일 예약</span>
+                        <span className="text-xs text-[var(--text-subtle)]">단일 예약</span>
                       )}
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <span
-                        className={`inline-block px-2 py-0.5 text-[11px] font-semibold rounded-[8px] ${
+                        className={`text-xs font-semibold ${
                           r.status === 'confirmed'
-                            ? 'bg-[var(--semantic-success-bg)] text-[var(--semantic-success-text)] border border-[var(--semantic-success-border)]'
-                            : 'bg-[var(--glass-surface-subtle)] text-[var(--text-muted)] line-through'
+                            ? 'text-[var(--semantic-success-text)]'
+                            : 'text-[var(--text-muted)] line-through'
                         }`}
                       >
                         {r.status === 'confirmed' ? '예약확정' : '취소완료'}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectReservation(r);
-                        }}
-                        className="px-3 py-1 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] rounded-[10px] transition-colors cursor-pointer"
-                      >
-                        상세 / 수정
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectReservation(r);
+                          }}
+                          className="px-2.5 py-1 text-xs font-medium text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] rounded-[6px] transition-colors cursor-pointer"
+                        >
+                          상세 / 수정
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
 
       {/* Pagination Bar */}
       {filtered.length > 0 && (
-        <div className="px-5 sm:px-6 py-3.5 border-t border-[var(--glass-divider)] bg-[var(--glass-surface-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="px-5 sm:px-6 py-3 border-t border-[var(--glass-divider)] bg-[var(--glass-surface-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="text-[var(--text-muted)] font-medium tabular-nums">
-            전체 <span className="font-bold text-[var(--text-primary)]">{filtered.length}</span>건 중{' '}
-            <span className="font-bold text-[var(--text-primary)]">
+            전체 <span className="font-semibold text-[var(--text-primary)]">{filtered.length}</span>건 중{' '}
+            <span className="font-semibold text-[var(--text-primary)]">
               {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filtered.length)}
             </span>
             건 표시
@@ -1159,11 +1159,11 @@ export const ReservationListView: React.FC<{
                 disabled={safePage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 aria-label="이전 페이지"
-                className="inline-flex items-center justify-center min-w-[34px] min-h-[34px] px-2 rounded-[10px] border border-[var(--glass-border-strong)] bg-[var(--bg-surface-2)] text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] px-2 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-2.5 font-bold text-[var(--text-primary)] tabular-nums">
+              <span className="px-2.5 font-semibold text-[var(--text-primary)] tabular-nums">
                 {safePage} / {totalPages}
               </span>
               <button
@@ -1171,7 +1171,7 @@ export const ReservationListView: React.FC<{
                 disabled={safePage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 aria-label="다음 페이지"
-                className="inline-flex items-center justify-center min-w-[34px] min-h-[34px] px-2 rounded-[10px] border border-[var(--glass-border-strong)] bg-[var(--bg-surface-2)] text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] px-2 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -1203,7 +1203,7 @@ export const ReservationListView: React.FC<{
               type="button"
               onClick={() => setShowSelectDeleteModal(false)}
               aria-label="닫기"
-              className="p-1.5 rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] cursor-pointer"
+              className="p-1.5 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1211,7 +1211,7 @@ export const ReservationListView: React.FC<{
 
           <div className="px-6 py-3 bg-[var(--glass-surface-subtle)] border-b border-[var(--glass-divider)] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <label className="inline-flex items-center gap-2 text-xs font-bold text-[var(--text-primary)] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={
@@ -1258,8 +1258,8 @@ export const ReservationListView: React.FC<{
                 return (
                   <label
                     key={r.id}
-                    className={`py-3 px-3 -mx-3 flex items-center justify-between gap-3 cursor-pointer rounded-[12px] transition-colors ${
-                      isChecked ? 'bg-[var(--semantic-danger-bg)]' : 'hover:bg-[var(--glass-surface-hover)]'
+                    className={`py-3 px-3 -mx-3 flex items-center justify-between gap-3 cursor-pointer rounded-[6px] transition-colors ${
+                      isChecked ? 'bg-[var(--semantic-danger-bg)]' : 'hover:bg-[var(--glass-surface-subtle)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -1271,19 +1271,19 @@ export const ReservationListView: React.FC<{
                       />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-extrabold text-[var(--text-primary)] tabular-nums">
+                          <span className="text-xs font-bold text-[var(--text-primary)] tabular-nums">
                             {r.date}
                           </span>
-                          <span className="text-xs font-bold text-[var(--accent-primary)] tabular-nums">
+                          <span className="text-xs font-semibold text-[var(--accent-primary)] tabular-nums">
                             {formatPeriodRangeLabel(r.startPeriod, r.endPeriod, periods, true)}
                           </span>
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-[8px] border ${c.bg} ${c.border} ${c.text}`}
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded-[5px] border ${c.bg} ${c.border} ${c.text}`}
                           >
                             <span className={`w-2 h-2 rounded-full ${c.badgeBg}`} />
                             {r.roomName}
                           </span>
-                          <span className="text-xs font-bold text-[var(--text-primary)]">
+                          <span className="text-xs font-semibold text-[var(--text-primary)]">
                             {r.classLabel}
                           </span>
                         </div>
@@ -1297,10 +1297,10 @@ export const ReservationListView: React.FC<{
                     </div>
 
                     <span
-                      className={`shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-[8px] ${
+                      className={`shrink-0 text-[11px] font-semibold ${
                         isChecked
-                          ? 'bg-[var(--semantic-danger-bg)] text-[var(--semantic-danger-text)] font-bold'
-                          : 'bg-[var(--glass-surface-subtle)] text-[var(--text-muted)]'
+                          ? 'text-[var(--semantic-danger-text)]'
+                          : 'text-[var(--text-muted)]'
                       }`}
                     >
                       {isChecked ? '삭제 선택됨' : '미선택'}
@@ -1359,7 +1359,7 @@ export const ReservationListView: React.FC<{
               type="button"
               onClick={() => setShowBulkDeleteModal(false)}
               aria-label="닫기"
-              className="p-1.5 rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] cursor-pointer"
+              className="p-1.5 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1373,7 +1373,7 @@ export const ReservationListView: React.FC<{
             <label className="block text-xs font-bold text-[var(--text-primary)]">삭제 범위 선택</label>
 
             <div className="space-y-2 text-xs">
-              <label className="flex items-center gap-2 p-2.5 rounded-[14px] border border-[var(--semantic-warning-border)] bg-[var(--semantic-warning-bg)] cursor-pointer">
+              <label className="flex items-center gap-2 p-2.5 rounded-[8px] border border-[var(--semantic-warning-border)] bg-[var(--semantic-warning-bg)] cursor-pointer">
                 <input
                   type="radio"
                   name="delType"
@@ -1389,7 +1389,7 @@ export const ReservationListView: React.FC<{
                 </div>
               </label>
 
-              <label className="flex items-center gap-2 p-2.5 rounded-[14px] glass-panel-subtle cursor-pointer hover:bg-[var(--glass-surface-hover)]">
+              <label className="flex items-center gap-2 p-2.5 rounded-[8px] glass-panel-subtle cursor-pointer hover:bg-[var(--glass-surface-hover)]">
                 <input
                   type="radio"
                   name="delType"
@@ -1417,7 +1417,7 @@ export const ReservationListView: React.FC<{
                 </div>
               )}
 
-              <label className="flex items-center gap-2 p-2.5 rounded-[14px] glass-panel-subtle cursor-pointer hover:bg-[var(--glass-surface-hover)]">
+              <label className="flex items-center gap-2 p-2.5 rounded-[8px] glass-panel-subtle cursor-pointer hover:bg-[var(--glass-surface-hover)]">
                 <input
                   type="radio"
                   name="delType"
@@ -1456,7 +1456,7 @@ export const ReservationListView: React.FC<{
                 </div>
               )}
 
-              <label className="flex items-center gap-2 p-2.5 rounded-[14px] border border-[var(--semantic-danger-border)] bg-[var(--semantic-danger-bg)] cursor-pointer">
+              <label className="flex items-center gap-2 p-2.5 rounded-[8px] border border-[var(--semantic-danger-border)] bg-[var(--semantic-danger-bg)] cursor-pointer">
                 <input
                   type="radio"
                   name="delType"
@@ -1607,7 +1607,7 @@ export const RoomDirectoryAndManageView: React.FC<{
       <div className="glass-panel p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--glass-divider)]">
           <div>
-            <h2 className="text-base font-bold text-[var(--text-primary)]">
+            <h2 className="doc-heading text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
               {isManageMode ? '특별실 등록 및 설정 관리' : '전주신동초 특별실 안내 및 시설 목록'}
             </h2>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -1626,7 +1626,7 @@ export const RoomDirectoryAndManageView: React.FC<{
         {editingRoom && (
           <form
             onSubmit={handleSaveRoom}
-            className="mt-4 p-5 rounded-[18px] glass-panel-subtle space-y-4"
+            className="mt-4 p-5 rounded-[8px] glass-panel-subtle space-y-4"
           >
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h3 className="text-sm font-bold text-[var(--text-primary)]">
@@ -1791,22 +1791,22 @@ export const RoomDirectoryAndManageView: React.FC<{
               <div
                 key={room.id}
                 onClick={() => setSelectedRoomId(room.id)}
-                className={`p-4 rounded-[20px] border transition-all cursor-pointer relative spatial-hover ${
+                className={`p-4 rounded-[8px] border transition-colors cursor-pointer relative ${
                   isSelected
-                    ? 'border-2 border-[var(--accent-primary)] bg-[var(--accent-soft)] shadow-[var(--shadow-glass)]'
-                    : 'glass-panel-subtle hover:border-[var(--accent-primary)]'
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                    : 'bg-[var(--bg-canvas)] border-[var(--glass-border)] hover:bg-[var(--glass-surface-subtle)]'
                 }`}
               >
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className={`w-3 h-3 rounded-full ${c.badgeBg}`} />
-                    <h3 className="font-bold text-sm text-[var(--text-primary)]">{room.name}</h3>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${c.badgeBg}`} />
+                    <h3 className="font-semibold text-sm text-[var(--text-primary)] truncate">{room.name}</h3>
                   </div>
                   <span
-                    className={`px-2 py-0.5 text-[11px] font-bold rounded-[8px] ${
+                    className={`text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                       room.active
-                        ? 'bg-[var(--semantic-success-bg)] text-[var(--semantic-success-text)] border border-[var(--semantic-success-border)]'
-                        : 'bg-[var(--glass-surface-subtle)] text-[var(--text-muted)]'
+                        ? 'text-[var(--semantic-success-text)]'
+                        : 'text-[var(--text-muted)]'
                     }`}
                   >
                     {room.active ? '예약가능' : '비활성'}
@@ -1835,7 +1835,7 @@ export const RoomDirectoryAndManageView: React.FC<{
                       e.stopPropagation();
                       onQuickReserveRoom(room.id);
                     }}
-                    className="text-xs font-semibold text-[var(--accent-primary)] hover:underline cursor-pointer"
+                    className="text-xs font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
                   >
                     + 예약하기
                   </button>
@@ -1863,7 +1863,7 @@ export const RoomDirectoryAndManageView: React.FC<{
                           e.stopPropagation();
                           startEditRoom(room);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-primary)] bg-[var(--accent-soft)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] border border-[var(--accent-soft-border)] rounded-[10px] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[var(--accent-primary)] bg-[var(--accent-soft)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] border border-[var(--accent-soft-border)] rounded-[6px] transition-colors cursor-pointer"
                         title="특별실 정보 수정"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -1887,8 +1887,8 @@ export const RoomDirectoryAndManageView: React.FC<{
         {roomToDelete && (
           <div className="p-6 space-y-4">
             <div className="flex items-center gap-2.5 text-[var(--semantic-danger-text)]">
-              <div className="w-9 h-9 rounded-[12px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] flex items-center justify-center shrink-0">
-                <Trash2 className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-[6px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] flex items-center justify-center shrink-0">
+                <Trash2 className="w-4.5 h-4.5" />
               </div>
               <div>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">특별실 삭제 확인</h3>
@@ -1896,8 +1896,8 @@ export const RoomDirectoryAndManageView: React.FC<{
               </div>
             </div>
 
-            <div className="p-3.5 rounded-[14px] glass-panel-subtle text-xs text-[var(--text-primary)] leading-relaxed">
-              <span className="font-extrabold text-[var(--semantic-danger-text)]">
+            <div className="p-3.5 rounded-[6px] glass-panel-subtle text-xs text-[var(--text-primary)] leading-relaxed">
+              <span className="font-bold text-[var(--semantic-danger-text)]">
                 '{roomToDelete.name}'
               </span>{' '}
               ({roomToDelete.location} {roomToDelete.floor}) 특별실을 정말 삭제하시겠습니까?
@@ -1959,17 +1959,17 @@ export const AnnouncementsView: React.FC<{
   };
 
   return (
-    <div className="glass-panel p-5 sm:p-6 space-y-6">
-      <div>
-        <h2 className="text-base font-bold text-[var(--text-primary)]">특별실 운영 및 이용 수칙 공지사항</h2>
-        <p className="text-xs text-[var(--text-muted)] mt-0.5">
+    <div className="max-w-4xl mx-auto w-full glass-panel p-5 sm:p-7 space-y-6">
+      <div className="pb-3 border-b border-[var(--glass-divider)]">
+        <h2 className="doc-heading text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">특별실 운영 및 이용 수칙 공지사항</h2>
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           특별실 사용 수칙, 기기 점검 일정, 비품 신청 관련 공지를 작성하고 확인합니다.
         </p>
       </div>
 
       <form
         onSubmit={handleCreate}
-        className="p-4 rounded-[18px] glass-panel-subtle space-y-3"
+        className="p-4 rounded-[8px] glass-panel-subtle space-y-3"
       >
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <GlassInput
@@ -1992,7 +1992,7 @@ export const AnnouncementsView: React.FC<{
             <option value="event">학교 행사</option>
             <option value="urgent">긴급 공지</option>
           </GlassSelect>
-          <label className="flex items-center gap-2 px-3 py-2 text-xs bg-[var(--glass-surface-elevated)] border border-[var(--glass-border-strong)] rounded-[14px] text-[var(--text-primary)] cursor-pointer">
+          <label className="flex items-center gap-2 px-3 py-2 text-xs bg-[var(--bg-canvas)] border border-[var(--glass-border-strong)] rounded-[6px] text-[var(--text-primary)] cursor-pointer">
             <input
               type="checkbox"
               checked={pinned}
@@ -2027,24 +2027,24 @@ export const AnnouncementsView: React.FC<{
           announcements.map((a) => (
             <div
               key={a.id}
-              className="p-4 rounded-[18px] glass-panel-subtle flex items-start justify-between gap-4 spatial-hover"
+              className="p-4 rounded-[8px] glass-panel-subtle flex items-start justify-between gap-4"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
                   {a.pinned && (
-                    <span className="font-bold text-[var(--accent-primary)] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] px-2 py-0.5 rounded-[8px]">
-                      고정 공지
+                    <span className="font-semibold text-[var(--accent-primary)]">
+                      고정 공지 ·
                     </span>
                   )}
-                  <span className="font-semibold text-[var(--text-primary)]">{a.authorName}</span>
+                  <span className="font-medium text-[var(--text-secondary)]">{a.authorName}</span>
                 </div>
-                <h3 className="text-sm font-bold text-[var(--text-primary)] mt-1.5">{a.title}</h3>
-                <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">{a.content}</p>
+                <h3 className="text-sm font-bold text-[var(--text-primary)] mt-1">{a.title}</h3>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">{a.content}</p>
               </div>
               <button
                 type="button"
                 onClick={() => void deleteAnnouncement(a.id)}
-                className="text-xs font-semibold text-[var(--semantic-danger-text)] hover:underline shrink-0 p-1 cursor-pointer"
+                className="text-xs font-medium text-[var(--semantic-danger-text)] hover:underline shrink-0 p-1 cursor-pointer"
               >
                 삭제
               </button>
@@ -2134,7 +2134,7 @@ export const SystemSettingsView: React.FC<{
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-5xl mx-auto w-full space-y-6">
       {/* Data Reset & Sample Clear Management Box */}
       <div className="glass-panel p-5 sm:p-6 space-y-4">
         <div
@@ -2166,7 +2166,7 @@ export const SystemSettingsView: React.FC<{
 
         {!resetBoxCollapsed && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div className="p-4 rounded-[18px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] space-y-2">
+            <div className="p-4 rounded-[8px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] space-y-2">
               <div className="font-bold text-xs text-[var(--semantic-warning-text)]">
                 기본 예시 자료(샘플) 삭제
               </div>
@@ -2177,13 +2177,13 @@ export const SystemSettingsView: React.FC<{
                 type="button"
                 disabled={saving}
                 onClick={handleClearSample}
-                className="mt-2 px-3.5 py-1.5 text-xs font-bold text-white bg-amber-600 rounded-[12px] hover:bg-amber-700 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+                className="mt-2 px-3 py-1.5 text-xs font-semibold text-white bg-amber-600 rounded-[6px] hover:bg-amber-700 transition-colors cursor-pointer disabled:opacity-50"
               >
                 {saving ? '처리 중...' : '기본 예시 자료 삭제'}
               </button>
             </div>
 
-            <div className="p-4 rounded-[18px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] space-y-2">
+            <div className="p-4 rounded-[8px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] space-y-2">
               <div className="font-bold text-xs text-[var(--semantic-danger-text)]">
                 전체 예약/공지 일괄 초기화
               </div>
@@ -2209,7 +2209,7 @@ export const SystemSettingsView: React.FC<{
       <div className="glass-panel p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--glass-divider)]">
           <div>
-            <h2 className="text-base font-bold text-[var(--text-primary)]">
+            <h2 className="doc-heading text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
               교시 시정표(1~6교시) 및 시스템 설정
             </h2>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -2235,7 +2235,7 @@ export const SystemSettingsView: React.FC<{
               return (
                 <div
                   key={p}
-                  className="p-3.5 rounded-[16px] glass-panel-subtle space-y-2"
+                  className="p-3.5 rounded-[8px] glass-panel-subtle space-y-2"
                 >
                   <div className="text-xs font-bold text-[var(--text-primary)]">{p}교시 시간</div>
                   <div>
@@ -2246,7 +2246,7 @@ export const SystemSettingsView: React.FC<{
                       onChange={(e) =>
                         setFormSettings({ ...formSettings, [sKey]: e.target.value })
                       }
-                      className="px-2 py-1 text-xs tabular-nums rounded-[10px]"
+                      className="px-2 py-1 text-xs tabular-nums rounded-[6px]"
                     />
                   </div>
                   <div>
@@ -2257,7 +2257,7 @@ export const SystemSettingsView: React.FC<{
                       onChange={(e) =>
                         setFormSettings({ ...formSettings, [eKey]: e.target.value })
                       }
-                      className="px-2 py-1 text-xs tabular-nums rounded-[10px]"
+                      className="px-2 py-1 text-xs tabular-nums rounded-[6px]"
                     />
                   </div>
                 </div>
@@ -2265,7 +2265,7 @@ export const SystemSettingsView: React.FC<{
             })}
 
             {/* Lunch Time Card */}
-            <div className="p-3.5 rounded-[16px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] space-y-2">
+            <div className="p-3.5 rounded-[8px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] space-y-2">
               <div className="text-xs font-bold text-[var(--semantic-warning-text)]">점심시간</div>
               <div>
                 <label className="block text-[10px] text-[var(--semantic-warning-text)]">시작 (HH:MM)</label>
@@ -2275,7 +2275,7 @@ export const SystemSettingsView: React.FC<{
                   onChange={(e) =>
                     setFormSettings({ ...formSettings, lunchStart: e.target.value })
                   }
-                  className="px-2 py-1 text-xs tabular-nums rounded-[10px]"
+                  className="px-2 py-1 text-xs tabular-nums rounded-[6px]"
                 />
               </div>
               <div>
@@ -2286,7 +2286,7 @@ export const SystemSettingsView: React.FC<{
                   onChange={(e) =>
                     setFormSettings({ ...formSettings, lunchEnd: e.target.value })
                   }
-                  className="px-2 py-1 text-xs tabular-nums rounded-[10px]"
+                  className="px-2 py-1 text-xs tabular-nums rounded-[6px]"
                 />
               </div>
             </div>
@@ -2297,7 +2297,7 @@ export const SystemSettingsView: React.FC<{
               return (
                 <div
                   key={p}
-                  className="p-3.5 rounded-[16px] glass-panel-subtle space-y-2"
+                  className="p-3.5 rounded-[8px] glass-panel-subtle space-y-2"
                 >
                   <div className="text-xs font-bold text-[var(--text-primary)]">{p}교시 시간</div>
                   <div>
@@ -2308,7 +2308,7 @@ export const SystemSettingsView: React.FC<{
                       onChange={(e) =>
                         setFormSettings({ ...formSettings, [sKey]: e.target.value })
                       }
-                      className="px-2 py-1 text-xs tabular-nums rounded-[10px]"
+                      className="px-2 py-1 text-xs tabular-nums rounded-[6px]"
                     />
                   </div>
                   <div>
@@ -2319,7 +2319,7 @@ export const SystemSettingsView: React.FC<{
                       onChange={(e) =>
                         setFormSettings({ ...formSettings, [eKey]: e.target.value })
                       }
-                      className="px-2 py-1 text-xs tabular-nums rounded-[10px]"
+                      className="px-2 py-1 text-xs tabular-nums rounded-[6px]"
                     />
                   </div>
                 </div>
@@ -2374,7 +2374,7 @@ export const SystemSettingsView: React.FC<{
         </div>
 
         {!auditLogsCollapsed && (
-          <div className="divide-y divide-[var(--glass-divider)] border border-[var(--glass-border-strong)] rounded-[16px] overflow-hidden max-h-80 overflow-y-auto glass-panel-subtle">
+          <div className="divide-y divide-[var(--glass-divider)] border border-[var(--glass-border)] rounded-[8px] overflow-hidden max-h-80 overflow-y-auto glass-panel-subtle">
             {localAuditLogs.length === 0 ? (
               <div className="py-8 text-center text-xs text-[var(--text-muted)]">
                 기록된 변경 이력이 없습니다.

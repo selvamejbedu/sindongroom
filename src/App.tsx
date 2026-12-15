@@ -11,7 +11,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Command,
   Edit3,
   LayoutDashboard,
   ListChecks,
@@ -114,13 +113,13 @@ export default function App() {
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
-      themeMeta?.setAttribute('content', '#0B1120');
+      themeMeta?.setAttribute('content', '#191919');
       try {
         localStorage.setItem('sindong_theme', 'dark');
       } catch {}
     } else {
       document.documentElement.classList.remove('dark');
-      themeMeta?.setAttribute('content', '#DCE7F7');
+      themeMeta?.setAttribute('content', '#FFFFFF');
       try {
         localStorage.setItem('sindong_theme', 'light');
       } catch {}
@@ -443,10 +442,10 @@ export default function App() {
     calendarViewMode === 'week' ? 'week' : 'day';
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden p-2 sm:p-3 lg:p-4 flex flex-col gap-3 text-[var(--text-primary)]">
+    <div className="min-h-screen w-full overflow-x-hidden pb-16 lg:pb-0 flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Offline Banner */}
       {!isOnline && (
-        <div className="w-full px-4 py-2.5 rounded-[18px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] text-[var(--semantic-warning-text)] text-xs font-semibold flex items-center justify-center gap-2 backdrop-blur-md">
+        <div className="w-full px-4 py-2 bg-[var(--semantic-warning-bg)] border-b border-[var(--semantic-warning-border)] text-[var(--semantic-warning-text)] text-xs font-medium flex items-center justify-center gap-2">
           <WifiOff className="w-4 h-4 shrink-0" />
           <span>현재 오프라인 상태입니다. 네트워크가 복구되면 예약 변경 사항이 자동으로 동기화됩니다.</span>
         </div>
@@ -459,16 +458,16 @@ export default function App() {
       />
 
       {/* ================================================================== */}
-      {/* Floating Spatial Glass Header                                      */}
+      {/* Quiet Top Bar (Zero Chrome Paper Header)                           */}
       {/* ================================================================== */}
-      <header className="glass-panel sticky top-2 z-30 px-3.5 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <header className="relative lg:sticky lg:top-0 z-30 bg-[var(--bg-canvas)] border-b border-[var(--glass-border)] px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
         {/* Logo & Title */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="모바일 메뉴 열기"
-            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-[6px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -478,12 +477,12 @@ export default function App() {
             onClick={() => setSidebarCollapsed((prev) => !prev)}
             title={sidebarCollapsed ? '사이드바 열기' : '사이드바 닫기'}
             aria-label={sidebarCollapsed ? '사이드바 열기' : '사이드바 닫기'}
-            className="hidden lg:inline-flex items-center justify-center p-2 rounded-[12px] border border-[var(--glass-border-strong)] bg-[var(--bg-surface-2)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-all cursor-pointer spatial-press"
+            className="hidden lg:inline-flex items-center justify-center p-1.5 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer shrink-0"
           >
             {sidebarCollapsed ? (
-              <PanelLeftOpen className="w-5 h-5" />
+              <PanelLeftOpen className="w-4.5 h-4.5" />
             ) : (
-              <PanelLeftClose className="w-5 h-5" />
+              <PanelLeftClose className="w-4.5 h-4.5" />
             )}
           </button>
 
@@ -493,20 +492,18 @@ export default function App() {
               setSelectedRoomFilter('all');
               setActiveNav('dashboard');
             }}
-            className="flex items-center text-left cursor-pointer group"
+            className="flex items-center text-left cursor-pointer group min-w-0"
           >
-            <div>
-              <h1 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] tracking-tight leading-tight">
-                전주신동초 특별실 관리
-              </h1>
-            </div>
+            <h1 className="text-base sm:text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-tight whitespace-nowrap truncate">
+              전주신동초 특별실 관리
+            </h1>
           </button>
         </div>
 
-        {/* Center Search Pill + ⌘K Trigger */}
-        <div className="flex items-center gap-2 flex-1 max-w-md mx-1 sm:mx-4 justify-center">
+        {/* Center Search Input */}
+        <div className="order-3 w-full sm:order-none sm:w-auto sm:flex-1 sm:max-w-md sm:mx-2 flex items-center justify-center">
           <div className="relative w-full">
-            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -517,43 +514,24 @@ export default function App() {
                 }
               }}
               placeholder="특별실, 예약 교사, 학급 검색..."
-              className="w-full pl-10 pr-20 py-2 text-xs sm:text-sm bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-elevated)] border border-[var(--glass-border-strong)] rounded-full focus:bg-[var(--glass-surface-elevated)] focus:outline-none focus:border-[var(--accent-primary)] transition-all text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full pl-9 pr-3.5 py-1.5 min-h-[40px] sm:min-h-[34px] text-xs sm:text-sm bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-hover)] border border-[var(--glass-border)] rounded-[6px] focus:bg-[var(--bg-canvas)] focus:outline-none focus:border-[var(--accent-primary)] transition-colors text-[var(--text-primary)] placeholder:text-[var(--text-subtle)]"
             />
-            <button
-              type="button"
-              onClick={() => setCommandPaletteOpen(true)}
-              title="빠른 실행 (⌘K / Ctrl+K)"
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--accent-primary)] bg-[var(--glass-surface-elevated)] border border-[var(--glass-border-strong)] rounded-full absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer transition-colors tabular-nums"
-            >
-              <Command className="w-3 h-3" />
-              <span>K</span>
-            </button>
           </div>
         </div>
 
         {/* Right Action Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2 sm:px-3 sm:py-2 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--bg-surface-2)] text-[var(--text-secondary)] transition-all cursor-pointer spatial-press group whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-[6px] border border-[var(--glass-border)] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
             title={isDarkMode ? '화이트 모드로 전환' : '다크 모드로 전환'}
             aria-label={isDarkMode ? '화이트 모드로 전환' : '다크 모드로 전환'}
           >
             {isDarkMode ? (
-              <>
-                <Sun className="w-4 h-4 text-amber-400 transition-transform group-hover:rotate-45" />
-                <span className="text-xs font-semibold text-[var(--text-primary)] hidden md:inline">
-                  화이트
-                </span>
-              </>
+              <Sun className="w-4 h-4 text-amber-400" />
             ) : (
-              <>
-                <Moon className="w-4 h-4 text-[var(--text-secondary)] transition-transform group-hover:-rotate-12" />
-                <span className="text-xs font-semibold text-[var(--text-secondary)] hidden md:inline">
-                  다크
-                </span>
-              </>
+              <Moon className="w-4 h-4" />
             )}
           </button>
 
@@ -562,7 +540,6 @@ export default function App() {
             variant="primary"
             size="md"
             onClick={() => handleOpenNewModal()}
-            className="rounded-full"
           >
             <Plus className="w-4 h-4" />
             <span>새 예약 등록</span>
@@ -577,7 +554,7 @@ export default function App() {
                   setLoginModalError(null);
                   setLoginModalOpen(true);
                 }}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-full bg-[var(--bg-surface-2)] hover:bg-[var(--glass-surface-hover)] border border-[var(--glass-border-strong)] text-xs font-bold text-[var(--text-primary)] shadow-[var(--glass-specular-subtle)] transition-all cursor-pointer spatial-press whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-[6px] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] border border-[var(--glass-border-strong)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 title="Google 계정 로그인"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -606,7 +583,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setUserProfileModalOpen(true)}
-                className="flex items-center gap-2 min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-full bg-[var(--bg-surface-2)] hover:bg-[var(--glass-surface-hover)] border border-[var(--glass-border-strong)] text-xs font-bold text-[var(--text-primary)] transition-all cursor-pointer shadow-[var(--glass-specular-subtle)] group"
+                className="flex items-center gap-2 min-h-[44px] sm:min-h-[36px] px-2.5 py-1 rounded-[6px] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] border border-[var(--glass-border-strong)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer group"
                 title="프로필 및 학년/반 설정"
               >
                 {currentUser.photoURL ? (
@@ -624,12 +601,12 @@ export default function App() {
                   {safeTeacherDisplayName}
                   {currentUser.defaultClassLabel ? ` (${currentUser.defaultClassLabel})` : ''}
                 </span>
-                <Edit3 className="w-3.5 h-3.5 text-[var(--accent-primary)] group-hover:scale-110 transition-transform" />
+                <Edit3 className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" />
               </button>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="p-2 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--semantic-danger-bg)] hover:text-[var(--semantic-danger-text)] text-[var(--text-muted)] transition-all cursor-pointer"
+                className="p-2 rounded-[6px] border border-[var(--glass-border)] bg-[var(--bg-canvas)] hover:bg-[var(--semantic-danger-bg)] hover:text-[var(--semantic-danger-text)] text-[var(--text-muted)] transition-colors cursor-pointer"
                 title="로그아웃"
               >
                 <LogOut className="w-4 h-4" />
@@ -640,17 +617,17 @@ export default function App() {
       </header>
 
       {/* ================================================================== */}
-      {/* Spatial Workspace Shell: Floating Glass Pill Dock + Main Window    */}
+      {/* Doc-First Workspace Shell: Warm Gray Sidebar + Paper Main Canvas   */}
       {/* ================================================================== */}
-      <div className="flex-1 flex gap-3.5 lg:gap-4 items-stretch min-h-0">
-        {/* Left Floating Vertical Glass Pill Dock (Completely Hidden When Collapsed) */}
+      <div className="flex-1 flex items-stretch min-h-0">
+        {/* Left Warm Gray Sidebar (Completely Hidden When Collapsed) */}
         {!sidebarCollapsed && (
-          <aside className="glass-dock relative py-4 px-3 w-60 flex-col shrink-0 hidden lg:flex kinetic-enter">
+          <aside className="bg-[var(--bg-surface)] border-r border-[var(--glass-border)] py-4 px-2.5 w-60 flex-col shrink-0 hidden lg:flex">
             <div className="flex-1 space-y-5 overflow-y-auto pr-0.5">
             {/* Group 1: 학교 업무 (D/W/M/S Alphabet Markers Preserved) */}
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {!sidebarCollapsed && (
-                <div className="px-3 pb-1 text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                <div className="px-2.5 pb-1 text-[11px] font-semibold text-[var(--text-muted)]">
                   학교 업무
                 </div>
               )}
@@ -727,7 +704,7 @@ export default function App() {
             {/* Group 2: 예약 관리 */}
             <div className="space-y-1">
               {!sidebarCollapsed && (
-                <div className="px-3 pb-1 text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                <div className="px-3 pb-1 text-[11px] font-semibold text-[var(--text-muted)]">
                   예약 관리
                 </div>
               )}
@@ -751,7 +728,7 @@ export default function App() {
             {/* Group 3: 시설 관리 */}
             <div className="space-y-1">
               {!sidebarCollapsed && (
-                <div className="px-3 pb-1 text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                <div className="px-3 pb-1 text-[11px] font-semibold text-[var(--text-muted)]">
                   시설 관리
                 </div>
               )}
@@ -767,7 +744,7 @@ export default function App() {
             {/* Group 4: 운영 관리 */}
             <div className="space-y-1">
               {!sidebarCollapsed && (
-                <div className="px-3 pb-1 text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                <div className="px-3 pb-1 text-[11px] font-semibold text-[var(--text-muted)]">
                   운영 관리
                 </div>
               )}
@@ -788,7 +765,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Bottom Profile Glass Card */}
+          {/* Bottom Profile Card */}
           <button
             type="button"
             onClick={() => {
@@ -799,24 +776,24 @@ export default function App() {
                 setUserProfileModalOpen(true);
               }
             }}
-            className="mt-4 w-full text-left p-3 rounded-[18px] glass-panel-subtle hover:border-[var(--accent-primary)] flex items-center gap-3 cursor-pointer transition-all group spatial-press"
+            className="mt-4 w-full text-left p-2.5 rounded-[8px] bg-[var(--bg-canvas)] border border-[var(--glass-border)] hover:border-[var(--glass-border-strong)] flex items-center gap-2.5 cursor-pointer transition-colors group"
           >
             {currentUser?.photoURL ? (
               <img
                 src={currentUser.photoURL}
                 alt={currentUser.displayName || ''}
-                className="w-8 h-8 rounded-full object-cover shrink-0"
+                className="w-7 h-7 rounded-full object-cover shrink-0"
               />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-soft-border)] flex items-center justify-center font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
-                <User className="w-4 h-4" />
+              <div className="w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-soft-border)] flex items-center justify-center font-bold text-xs shrink-0">
+                <User className="w-3.5 h-3.5" />
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold text-[var(--text-primary)] truncate">
+              <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
                 {safeTeacherDisplayName}
               </div>
-              <div className="text-[11px] text-[var(--accent-primary)] font-bold flex items-center gap-1 truncate">
+              <div className="text-[11px] text-[var(--accent-primary)] font-medium flex items-center gap-1 truncate">
                 <span className="truncate">{currentUser.defaultClassLabel || '학년/반 설정'}</span>
                 <Edit3 className="w-3 h-3 shrink-0" />
               </div>
@@ -825,21 +802,21 @@ export default function App() {
         </aside>
         )}
 
-        {/* Mobile Glass Drawer */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 flex lg:hidden">
             <div
-              className="fixed inset-0 bg-[var(--glass-overlay-scrim)] backdrop-blur-md"
+              className="fixed inset-0 bg-[var(--glass-overlay-scrim)] backdrop-blur-[2px]"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <div className="relative w-72 glass-dock rounded-l-none h-full flex flex-col p-5 z-10">
+            <div className="relative w-72 bg-[var(--bg-surface)] border-r border-[var(--glass-border)] h-full flex flex-col p-5 z-10">
               <div className="flex items-center justify-between pb-3 border-b border-[var(--glass-divider)]">
-                <span className="font-bold text-sm text-[var(--text-primary)]">전주신동초 메뉴</span>
+                <span className="font-semibold text-sm text-[var(--text-primary)]">전주신동초 메뉴</span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={toggleTheme}
-                    className="p-1.5 rounded-[10px] border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] text-[var(--text-secondary)] cursor-pointer"
+                    className="p-1.5 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] cursor-pointer"
                     title={isDarkMode ? '화이트 모드로 전환' : '다크 모드로 전환'}
                   >
                     {isDarkMode ? (
@@ -852,7 +829,7 @@ export default function App() {
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="메뉴 닫기"
-                    className="p-1.5 rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="p-1.5 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -861,7 +838,7 @@ export default function App() {
 
               <div className="py-4 space-y-4 flex-1 overflow-y-auto">
                 <div className="space-y-1">
-                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)] uppercase">학교 업무</div>
+                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)]">학교 업무</div>
                   <SidebarItem
                     icon={<LayoutDashboard className="w-4 h-4" />}
                     label="홈 대시보드"
@@ -917,7 +894,7 @@ export default function App() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)] uppercase">예약 관리</div>
+                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)]">예약 관리</div>
                   <SidebarItem
                     icon={<User className="w-4 h-4" />}
                     label="내 예약 모아보기"
@@ -940,7 +917,7 @@ export default function App() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)] uppercase">시설 관리</div>
+                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)]">시설 관리</div>
                   <SidebarItem
                     icon={<Settings className="w-4 h-4" />}
                     label="특별실 관리"
@@ -953,7 +930,7 @@ export default function App() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)] uppercase">운영 관리</div>
+                  <div className="px-2 text-[11px] font-bold text-[var(--text-muted)]">운영 관리</div>
                   <SidebarItem
                     icon={<Megaphone className="w-4 h-4" />}
                     label="공지사항"
@@ -992,7 +969,7 @@ export default function App() {
                     <span>교직원 / Google 로그인</span>
                   </GlassButton>
                 ) : (
-                  <div className="flex items-center justify-between p-2.5 rounded-[14px] glass-panel-subtle">
+                  <div className="flex items-center justify-between p-2.5 rounded-[8px] glass-panel-subtle">
                     <div className="min-w-0 pr-2">
                       <div className="text-xs font-bold text-[var(--text-primary)] truncate">
                         {safeTeacherDisplayName}
@@ -1007,7 +984,7 @@ export default function App() {
                         handleLogout();
                         setMobileMenuOpen(false);
                       }}
-                      className="p-1.5 rounded-[10px] text-[var(--semantic-danger-text)] hover:bg-[var(--semantic-danger-bg)] cursor-pointer"
+                      className="p-1.5 rounded-[6px] text-[var(--semantic-danger-text)] hover:bg-[var(--semantic-danger-bg)] cursor-pointer"
                       title="로그아웃"
                     >
                       <LogOut className="w-4 h-4" />
@@ -1020,9 +997,9 @@ export default function App() {
         )}
 
         {/* ================================================================ */}
-        {/* Central Translucent Multi-Glass Workspace Window                 */}
+        {/* Main Paper Workspace Canvas                                      */}
         {/* ================================================================ */}
-        <main className="glass-window flex-1 p-3.5 sm:p-5 lg:p-6 overflow-y-auto flex flex-col justify-between gap-5 min-w-0">
+        <main className="bg-[var(--bg-canvas)] flex-1 p-3.5 sm:p-5 lg:px-7 lg:py-6 overflow-y-auto flex flex-col justify-between gap-6 min-w-0">
           <div key={activeNav} className="space-y-5 kinetic-enter">
             {!roomsLoaded && !resLoaded ? (
               <GlassSkeleton />
@@ -1146,11 +1123,11 @@ export default function App() {
                     {/* Timetable Date Navigator Header */}
                     <div className="glass-panel p-3.5 px-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <span className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] tracking-tight tabular-nums">
+                        <h2 className="doc-heading text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight tabular-nums">
                           {calendarViewMode === 'week'
                             ? formatWeekRangeLabel(referenceDate)
                             : formatKoreanDate(referenceDate)}
-                        </span>
+                        </h2>
 
                         <div className="flex items-center gap-1.5">
                           <button
@@ -1160,7 +1137,7 @@ export default function App() {
                               setReferenceDate(addDays(referenceDate, delta));
                             }}
                             aria-label="이전"
-                            className="p-1.5 rounded-[10px] border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] transition-colors cursor-pointer"
                           >
                             <ChevronLeft className="w-4 h-4" />
                           </button>
@@ -1171,7 +1148,7 @@ export default function App() {
                               setReferenceDate(addDays(referenceDate, delta));
                             }}
                             aria-label="다음"
-                            className="p-1.5 rounded-[10px] border border-[var(--glass-border-strong)] bg-[var(--glass-surface-subtle)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-[6px] border border-[var(--glass-border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] transition-colors cursor-pointer"
                           >
                             <ChevronRight className="w-4 h-4" />
                           </button>
@@ -1213,18 +1190,18 @@ export default function App() {
                     </div>
 
                     {/* Special Room Filter Bar */}
-                    <div className="glass-panel p-3 px-4 sm:px-5 flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="glass-panel-subtle p-3 px-4 sm:px-5 flex flex-wrap items-center justify-between gap-2.5">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-bold text-[var(--text-secondary)] mr-1.5">
-                          특별실 필터:
+                        <span className="text-xs font-semibold text-[var(--text-muted)] mr-1">
+                          특별실 필터
                         </span>
                         <button
                           type="button"
                           onClick={() => setSelectedRoomFilter('all')}
-                          className={`px-3 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer spatial-press whitespace-nowrap ${
+                          className={`px-3 py-1 rounded-[6px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                             selectedRoomFilter === 'all'
-                              ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)] border border-white/20'
-                              : 'bg-[var(--glass-surface-subtle)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
+                              ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] font-semibold'
+                              : 'bg-[var(--bg-canvas)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
                           }`}
                         >
                           전체보기
@@ -1240,10 +1217,10 @@ export default function App() {
                                 key={room.id}
                                 type="button"
                                 onClick={() => setSelectedRoomFilter(room.id)}
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] text-xs font-bold transition-all cursor-pointer spatial-press ${
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] text-xs font-medium transition-colors cursor-pointer ${
                                   isSelected
-                                    ? `${c.bg} ${c.border} ${c.text} shadow-xs font-extrabold border-2`
-                                    : 'bg-[var(--glass-surface-subtle)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
+                                    ? `${c.bg} ${c.border} ${c.text} font-semibold border ring-1 ring-current/20`
+                                    : 'bg-[var(--bg-canvas)] border border-[var(--glass-border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)]'
                                 }`}
                               >
                                 <span className={`w-2 h-2 rounded-full ${c.badgeBg}`} />
@@ -1257,16 +1234,45 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setSelectedRoomFilter('all')}
-                          className="text-xs font-semibold text-[var(--accent-primary)] hover:underline cursor-pointer"
+                          className="text-xs font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
                         >
                           전체보기로 초기화
                         </button>
                       )}
                     </div>
 
-                    {/* Week Columns (Monday ~ Friday) */}
+                    {/* Week Columns (Mobile Thumb Day Scroller + Desktop 5-Column Board) */}
                     {calendarViewMode === 'week' ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                      <div className="space-y-3">
+                        {/* Mobile Horizontal Day Scroller */}
+                        <div className="grid grid-cols-5 gap-1.5 sm:hidden">
+                          {weekDays.map((day) => {
+                            const isDayActive = day.date === referenceDate;
+                            return (
+                              <button
+                                key={`m-sc-${day.date}`}
+                                type="button"
+                                onClick={() => setReferenceDate(day.date)}
+                                className={`min-h-[48px] py-1.5 px-1 rounded-[6px] flex flex-col items-center justify-center transition-colors cursor-pointer spatial-press ${
+                                  isDayActive
+                                    ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)]'
+                                    : day.isToday
+                                    ? 'bg-[var(--semantic-success-bg)] text-[var(--semantic-success-text)] border border-[var(--semantic-success-border)]'
+                                    : 'bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] border border-[var(--glass-border)]'
+                                }`}
+                              >
+                                <span className="text-[10px] font-medium opacity-85">
+                                  {day.dayName.replace('요일', '')}
+                                </span>
+                                <span className="text-xs font-bold tabular-nums">
+                                  {Number(day.date.split('-')[2])}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
                         {weekDays.map((day) => {
                           const dayReservations = reservations.filter(
                             (r) =>
@@ -1277,28 +1283,31 @@ export default function App() {
                           const isDayActive = day.date === referenceDate;
 
                           return (
-                            <div key={day.date} className="flex flex-col space-y-2.5">
+                            <div
+                              key={day.date}
+                              className={`${isDayActive ? 'flex' : 'hidden sm:flex'} flex-col space-y-2`}
+                            >
                               {/* Column Header */}
                               <div
                                 onClick={() => setReferenceDate(day.date)}
-                                className={`p-2.5 rounded-[18px] text-center cursor-pointer transition-all spatial-press ${
+                                className={`p-2.5 rounded-[8px] text-center cursor-pointer transition-colors ${
                                   day.isToday
-                                    ? 'bg-[var(--semantic-success-bg)] border-2 border-[var(--semantic-success-border)]'
+                                    ? 'bg-[var(--semantic-success-bg)] border border-[var(--semantic-success-border)]'
                                     : isDayActive
-                                    ? 'bg-[var(--accent-soft)] border-2 border-[var(--accent-primary)]'
+                                    ? 'bg-[var(--accent-soft)] border border-[var(--accent-soft-border)]'
                                     : 'glass-panel-subtle hover:bg-[var(--glass-surface-hover)]'
                                 }`}
                               >
-                                <div className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+                                <div className="text-[11px] font-medium text-[var(--text-muted)]">
                                   {day.dayName}
                                 </div>
                                 <div className="mt-0.5 flex items-center justify-center">
                                   <span
-                                    className={`inline-flex items-center justify-center w-6.5 h-6.5 text-xs font-extrabold rounded-full tabular-nums ${
+                                    className={`inline-flex items-center justify-center w-6.5 h-6.5 text-xs font-bold rounded-[6px] tabular-nums ${
                                       day.isToday
-                                        ? 'bg-[var(--accent-secondary)] text-[var(--accent-foreground)] shadow-xs'
+                                        ? 'bg-[var(--accent-secondary)] text-[var(--accent-foreground)]'
                                         : isDayActive
-                                        ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)]'
+                                        ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)]'
                                         : 'text-[var(--text-primary)]'
                                     }`}
                                   >
@@ -1308,7 +1317,7 @@ export default function App() {
                               </div>
 
                               {/* 1 ~ 6교시 및 점심시간 Slot Cards */}
-                              <div className="flex flex-col space-y-2">
+                              <div className="flex flex-col space-y-1.5">
                                 {periods.map((p) => {
                                   const matchingRes = dayReservations.filter((r) =>
                                     isPeriodInReservation(p.period, r.startPeriod, r.endPeriod)
@@ -1325,19 +1334,19 @@ export default function App() {
                                             <div
                                               key={r.id}
                                               onClick={() => handleOpenDetailModal(r)}
-                                              className={`p-3 rounded-[18px] border text-left cursor-pointer spatial-hover ${c.bg} ${c.border}`}
+                                              className={`p-2.5 rounded-[6px] border text-left cursor-pointer hover:opacity-90 transition-opacity ${c.bg} ${c.border}`}
                                             >
-                                              <div className={`flex items-center justify-between text-[11px] font-bold ${c.subtext}`}>
+                                              <div className={`flex items-center justify-between text-[11px] font-semibold ${c.subtext}`}>
                                                 <span>{p.label}</span>
                                                 <span className="tabular-nums text-[10px]">
                                                   {p.startTime}~{p.endTime}
                                                 </span>
                                               </div>
-                                              <div className="mt-1.5 flex items-center justify-between gap-1.5 min-w-0">
-                                                <div className={`font-extrabold text-xs truncate ${c.text}`}>
+                                              <div className="mt-1 flex items-center justify-between gap-1.5 min-w-0">
+                                                <div className={`font-bold text-xs truncate ${c.text}`}>
                                                   {r.roomName}
                                                 </div>
-                                                <div className={`text-[11px] font-semibold shrink-0 whitespace-nowrap ${c.subtext}`}>
+                                                <div className={`text-[11px] font-medium shrink-0 whitespace-nowrap ${c.subtext}`}>
                                                   {r.classLabel}
                                                 </div>
                                               </div>
@@ -1362,9 +1371,9 @@ export default function App() {
                                               : undefined,
                                         })
                                       }
-                                      className="group w-full py-2.5 px-3 rounded-[16px] glass-panel-subtle hover:border-[var(--accent-primary)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] font-medium text-xs transition-all text-center flex items-center justify-between cursor-pointer spatial-press"
+                                      className="group w-full py-2 px-2.5 rounded-[6px] glass-panel-subtle hover:border-[var(--accent-primary)] hover:bg-[var(--bg-canvas)] text-[var(--text-primary)] font-medium text-xs transition-colors text-center flex items-center justify-between cursor-pointer"
                                     >
-                                      <span className="font-bold text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
+                                      <span className="font-semibold text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)]">
                                         {p.label}
                                       </span>
                                       <span className="text-[11px] text-[var(--text-muted)] group-hover:text-[var(--text-primary)] tabular-nums">
@@ -1377,6 +1386,7 @@ export default function App() {
                             </div>
                           );
                         })}
+                        </div>
                       </div>
                     ) : (
                       /* Day View */
@@ -1398,12 +1408,12 @@ export default function App() {
                             return (
                               <div
                                 key={room.id}
-                                className="glass-panel p-4 space-y-3 spatial-hover"
+                                className="glass-panel p-4 space-y-3"
                               >
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2 min-w-0">
                                     <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${c.badgeBg}`} />
-                                    <span className="font-bold text-sm text-[var(--text-primary)] truncate">
+                                    <span className="font-semibold text-sm text-[var(--text-primary)] truncate">
                                       {room.name}
                                     </span>
                                     <span className="text-xs text-[var(--text-muted)] shrink-0">
@@ -1418,7 +1428,7 @@ export default function App() {
                                         roomId: room.id,
                                       })
                                     }
-                                    className="text-xs font-bold text-[var(--accent-primary)] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] px-3 py-1 rounded-full cursor-pointer hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] transition-colors shrink-0 whitespace-nowrap"
+                                    className="text-xs font-medium text-[var(--accent-primary)] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] px-2.5 py-1 rounded-[6px] cursor-pointer hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] transition-colors shrink-0 whitespace-nowrap"
                                   >
                                     + 예약
                                   </button>
@@ -1429,51 +1439,51 @@ export default function App() {
                                     const res = roomDayRes.find((r) =>
                                       isPeriodInReservation(p.period, r.startPeriod, r.endPeriod)
                                     );
-                                    if (res) {
+                                      if (res) {
+                                        return (
+                                          <div
+                                            key={p.period}
+                                            onClick={() => handleOpenDetailModal(res)}
+                                            className={`min-h-[48px] p-2 rounded-[6px] border text-center cursor-pointer text-[11px] truncate flex flex-col justify-center hover:opacity-90 transition-opacity ${c.bg} ${c.border}`}
+                                            title={`${p.label} (${p.startTime}~${p.endTime}) · ${res.classLabel}`}
+                                          >
+                                            <div className={`font-semibold ${c.text}`}>
+                                              {p.label}
+                                            </div>
+                                            <div className={`text-[10px] tabular-nums ${c.subtext}`}>
+                                              {p.startTime}~{p.endTime}
+                                            </div>
+                                            <div className={`text-[11px] font-bold truncate mt-0.5 ${c.text}`}>
+                                              {res.classLabel}
+                                            </div>
+                                          </div>
+                                        );
+                                      }
                                       return (
-                                        <div
+                                        <button
                                           key={p.period}
-                                          onClick={() => handleOpenDetailModal(res)}
-                                          className={`p-2 rounded-[14px] border text-center cursor-pointer text-[11px] truncate spatial-press ${c.bg} ${c.border}`}
-                                          title={`${p.label} (${p.startTime}~${p.endTime}) · ${res.classLabel}`}
+                                          type="button"
+                                          onClick={() =>
+                                            handleOpenNewModal({
+                                              date: referenceDate,
+                                              period: p.period,
+                                              roomId: room.id,
+                                            })
+                                          }
+                                          title={`${p.label} (${p.startTime}~${p.endTime})`}
+                                          className="min-h-[48px] p-2 rounded-[6px] glass-panel-subtle hover:border-[var(--accent-primary)] hover:bg-[var(--bg-canvas)] text-center text-[11px] transition-colors cursor-pointer flex flex-col justify-center"
                                         >
-                                          <div className={`font-bold ${c.text}`}>
+                                          <div className="font-semibold text-[var(--text-primary)]">
                                             {p.label}
                                           </div>
-                                          <div className={`text-[10px] tabular-nums ${c.subtext}`}>
+                                          <div className="text-[10px] text-[var(--text-muted)] tabular-nums">
                                             {p.startTime}~{p.endTime}
                                           </div>
-                                          <div className={`text-[11px] font-bold truncate mt-0.5 ${c.text}`}>
-                                            {res.classLabel}
+                                          <div className="text-[11px] text-[var(--semantic-success-text)] font-semibold mt-0.5">
+                                            가능
                                           </div>
-                                        </div>
+                                        </button>
                                       );
-                                    }
-                                    return (
-                                      <button
-                                        key={p.period}
-                                        type="button"
-                                        onClick={() =>
-                                          handleOpenNewModal({
-                                            date: referenceDate,
-                                            period: p.period,
-                                            roomId: room.id,
-                                          })
-                                        }
-                                        title={`${p.label} (${p.startTime}~${p.endTime})`}
-                                        className="p-2 rounded-[14px] glass-panel-subtle hover:border-[var(--accent-primary)] hover:bg-[var(--glass-surface-hover)] text-center text-[11px] transition-all cursor-pointer spatial-press"
-                                      >
-                                        <div className="font-semibold text-[var(--text-primary)]">
-                                          {p.label}
-                                        </div>
-                                        <div className="text-[10px] text-[var(--text-muted)] tabular-nums">
-                                          {p.startTime}~{p.endTime}
-                                        </div>
-                                        <div className="text-[11px] text-[var(--semantic-success-text)] font-bold mt-0.5">
-                                          가능
-                                        </div>
-                                      </button>
-                                    );
                                   })}
                                 </div>
                               </div>
@@ -1508,24 +1518,104 @@ export default function App() {
             )}
           </div>
 
-          {/* Quiet Spatial Chrome Footer Bar */}
-          <footer className="pt-3 border-t border-[var(--glass-divider)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+          {/* Quiet Footer */}
+          <footer className="pt-3 border-t border-[var(--glass-divider)] flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
             <span>전주신동초등학교 특별실 통합 예약 관리</span>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setCommandPaletteOpen(true)}
-                className="inline-flex items-center gap-1 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-              >
-                <kbd className="px-1.5 py-0.5 rounded bg-[var(--glass-surface-subtle)] border border-[var(--glass-border-strong)] font-semibold tabular-nums">
-                  ⌘K
-                </kbd>
-                <span>빠른 이동 및 예약</span>
-              </button>
-            </div>
           </footer>
         </main>
       </div>
+
+      {/* Mobile Bottom Paper Thumb Navigation Bar */}
+      <nav
+        aria-label="모바일 주요 메뉴"
+        className="fixed bottom-0 left-0 right-0 z-40 h-14 px-2 bg-[var(--bg-canvas)] border-t border-[var(--glass-border)] grid grid-cols-5 items-center lg:hidden"
+      >
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedRoomFilter('all');
+            setActiveNav('dashboard');
+          }}
+          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10px] font-medium transition-colors cursor-pointer ${
+            activeNav === 'dashboard' || activeNav === 'semester-calendar'
+              ? 'text-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold'
+              : 'text-[var(--text-muted)]'
+          }`}
+        >
+          <LayoutDashboard className="w-[18px] h-[18px]" />
+          <span className="whitespace-nowrap">학기·홈</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedRoomFilter('all');
+            setCalendarViewMode('day');
+            setActiveNav('daily-calendar');
+          }}
+          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10px] font-medium transition-colors cursor-pointer ${
+            activeNav === 'daily-calendar'
+              ? 'text-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold'
+              : 'text-[var(--text-muted)]'
+          }`}
+        >
+          <Calendar className="w-[18px] h-[18px]" />
+          <span className="whitespace-nowrap">일간</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedRoomFilter('all');
+            setCalendarViewMode('week');
+            setActiveNav('weekly-calendar');
+          }}
+          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10px] font-medium transition-colors cursor-pointer ${
+            activeNav === 'weekly-calendar'
+              ? 'text-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold'
+              : 'text-[var(--text-muted)]'
+          }`}
+        >
+          <CalendarRange className="w-[18px] h-[18px]" />
+          <span className="whitespace-nowrap">주간</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedRoomFilter('all');
+            setActiveNav('calendar');
+          }}
+          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10px] font-medium transition-colors cursor-pointer ${
+            activeNav === 'calendar'
+              ? 'text-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold'
+              : 'text-[var(--text-muted)]'
+          }`}
+        >
+          <CalendarDays className="w-[18px] h-[18px]" />
+          <span className="whitespace-nowrap">월간</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10px] font-medium transition-colors cursor-pointer ${
+            mobileMenuOpen ||
+            [
+              'my-reservations',
+              'all-reservations',
+              'room-manage',
+              'announcements',
+              'system-settings',
+            ].includes(activeNav)
+              ? 'text-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold'
+              : 'text-[var(--text-muted)]'
+          }`}
+        >
+          <Menu className="w-[18px] h-[18px]" />
+          <span className="whitespace-nowrap">더보기</span>
+        </button>
+      </nav>
 
       {/* Command Palette (⌘K) */}
       <CommandPaletteModal
@@ -1588,7 +1678,7 @@ export default function App() {
 }
 
 // ============================================================================
-// Sidebar Navigation Item Helper (Spatial Glass Pill Item)
+// Sidebar Navigation Item Helper (Quiet Notion-Style Sidebar Row)
 // ============================================================================
 function SidebarItem({
   icon,
@@ -1610,22 +1700,22 @@ function SidebarItem({
       type="button"
       onClick={onClick}
       title={collapsed ? label : undefined}
-      className={`w-full flex items-center justify-between py-2.5 min-h-[42px] text-sm font-semibold rounded-[16px] transition-all cursor-pointer overflow-hidden spatial-press ${
+      className={`w-full flex items-center justify-between py-2 min-h-[36px] text-[13.5px] rounded-[6px] transition-colors cursor-pointer overflow-hidden ${
         active
-          ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] font-bold shadow-[var(--accent-glow)] border border-white/25'
-          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] border border-transparent'
-      } ${collapsed ? 'justify-center px-0' : 'px-3.5'}`}
+          ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)] font-medium'
+      } ${collapsed ? 'justify-center px-0' : 'px-2.5'}`}
     >
-      <div className={`flex items-center gap-3 truncate ${collapsed ? 'justify-center w-full' : ''}`}>
-        <span className="shrink-0 flex items-center justify-center [&>svg]:w-4.5 [&>svg]:h-4.5">{icon}</span>
+      <div className={`flex items-center gap-2.5 truncate ${collapsed ? 'justify-center w-full' : ''}`}>
+        <span className="shrink-0 flex items-center justify-center [&>svg]:w-4 [&>svg]:h-4">{icon}</span>
         {!collapsed && <span className="truncate">{label}</span>}
       </div>
       {!collapsed && badge !== undefined && Number(badge) > 0 && (
         <span
-          className={`px-2 py-0.5 text-[11px] font-bold rounded-full tabular-nums ${
+          className={`px-1.5 py-0.5 text-[11px] font-semibold rounded-[4px] tabular-nums ${
             active
-              ? 'bg-white/25 text-[var(--accent-foreground)]'
-              : 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-soft-border)]'
+              ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)]'
+              : 'bg-[var(--bg-canvas)] text-[var(--text-muted)] border border-[var(--glass-border)]'
           }`}
         >
           {badge}

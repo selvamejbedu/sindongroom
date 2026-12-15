@@ -6,7 +6,6 @@ import {
   Clock,
   Edit3,
   Repeat,
-  Sparkles,
   Trash2,
   User,
   Users,
@@ -351,15 +350,15 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="닫기"
-            className="p-1.5 rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
+            className="p-1.5 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-6 space-y-4">
-          <div className={`p-4 rounded-[18px] border ${colorStyle.bg} ${colorStyle.border}`}>
-            <div className={`text-xs font-semibold ${colorStyle.subtext}`}>
+          <div className={`p-4 rounded-[8px] border ${colorStyle.bg} ${colorStyle.border}`}>
+            <div className={`text-xs font-medium ${colorStyle.subtext}`}>
               {selectedReservation.roomCategory}
             </div>
             <div className={`text-xl font-bold mt-0.5 ${colorStyle.text}`}>
@@ -371,22 +370,22 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="p-3.5 rounded-[14px] glass-panel-subtle text-xs">
+            <div className="p-3.5 rounded-[8px] glass-panel-subtle text-xs">
               <div className="text-[var(--text-muted)] mb-0.5">학급 / 예약 대상</div>
-              <div className="text-sm font-bold text-[var(--text-primary)]">
+              <div className="text-sm font-semibold text-[var(--text-primary)]">
                 {selectedReservation.classLabel}
               </div>
             </div>
-            <div className="p-3.5 rounded-[14px] glass-panel-subtle text-xs">
+            <div className="p-3.5 rounded-[8px] glass-panel-subtle text-xs">
               <div className="text-[var(--text-muted)] mb-0.5">예약 교사</div>
-              <div className="text-sm font-bold text-[var(--text-primary)] truncate">
+              <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
                 {selectedReservation.userName || '교직원'}
               </div>
             </div>
           </div>
 
           {selectedReservation.recurrenceSummary && (
-            <div className="p-3 rounded-[14px] glass-panel-subtle text-xs">
+            <div className="p-3 rounded-[8px] glass-panel-subtle text-xs">
               <span className="text-[var(--text-muted)]">반복 구분:</span>{' '}
               <span className="font-semibold text-[var(--accent-primary)]">
                 {selectedReservation.recurrenceSummary}
@@ -395,7 +394,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
           )}
 
           {showCancelConfirm && (
-            <div className="p-3.5 rounded-[16px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] text-xs space-y-2.5">
+            <div className="p-3.5 rounded-[8px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] text-xs space-y-2.5">
               <div className="font-bold text-[var(--semantic-danger-text)]">
                 이 예약을 취소하시겠습니까? 해당 시간표 교시가 즉시 비워집니다.
               </div>
@@ -472,7 +471,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="닫기"
-          className="p-1.5 rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
+          className="p-1.5 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -651,9 +650,9 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                         setSelectedWeekdays([...selectedWeekdays, day.dow].sort((a, b) => a - b));
                       }
                     }}
-                    className={`px-3 py-1.5 min-h-[36px] text-xs font-bold rounded-[12px] transition-all cursor-pointer spatial-press ${
+                    className={`px-3 py-1.5 min-h-[36px] text-xs font-semibold rounded-[6px] transition-colors cursor-pointer spatial-press ${
                       isSelected
-                        ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)] shadow-[var(--accent-glow)]'
+                        ? 'bg-[var(--accent-primary)] text-[var(--accent-foreground)]'
                         : 'bg-[var(--bg-surface-2)] text-[var(--text-muted)] border border-[var(--glass-border-strong)] hover:text-[var(--text-primary)]'
                     }`}
                   >
@@ -722,7 +721,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
 
         {/* Real-time Conflict Box */}
         <div
-          className={`p-3.5 rounded-[16px] border text-xs ${
+          className={`p-3.5 rounded-[8px] border text-xs ${
             validation.valid
               ? 'bg-[var(--semantic-success-bg)] border-[var(--semantic-success-border)] text-[var(--semantic-success-text)]'
               : 'bg-[var(--semantic-danger-bg)] border-[var(--semantic-danger-border)] text-[var(--semantic-danger-text)]'
@@ -762,8 +761,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
               ))}
               {validation.alternatives.length > 0 && (
                 <div className="pt-2 mt-2 border-t border-[var(--semantic-danger-border)]">
-                  <div className="font-bold text-[var(--text-primary)] mb-1.5 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                  <div className="font-bold text-[var(--text-primary)] mb-1.5 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                     비어 있는 다른 교시·특별실 (클릭 시 자동 선택):
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -772,7 +771,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                         key={idx}
                         type="button"
                         onClick={() => handleApplyAlternative(alt)}
-                        className="px-2.5 py-1 text-xs font-semibold bg-[var(--glass-surface-elevated)] text-[var(--accent-primary)] border border-[var(--accent-soft-border)] rounded-[10px] hover:bg-[var(--accent-soft)] cursor-pointer transition-colors"
+                        className="px-2.5 py-1 text-xs font-medium bg-[var(--bg-surface-2)] text-[var(--accent-primary)] border border-[var(--accent-soft-border)] rounded-[6px] hover:bg-[var(--accent-soft)] cursor-pointer transition-colors"
                       >
                         {alt.label}
                       </button>
@@ -785,7 +784,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
         </div>
 
         {errorText && (
-          <div className="p-3 rounded-[14px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] text-xs text-[var(--semantic-danger-text)]">
+          <div className="p-3 rounded-[6px] bg-[var(--semantic-danger-bg)] border border-[var(--semantic-danger-border)] text-xs text-[var(--semantic-danger-text)]">
             {errorText}
           </div>
         )}

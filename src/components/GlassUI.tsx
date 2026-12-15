@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   CheckCircle2,
   CornerDownLeft,
   Plus,
   RotateCcw,
   Search,
-  Sparkles,
   Undo2,
   X,
 } from 'lucide-react';
@@ -30,22 +30,22 @@ export const GlassButton: React.FC<GlassButtonProps> = ({
 }) => {
   const sizeCls =
     size === 'sm'
-      ? 'px-3 py-1.5 min-h-[36px] sm:min-h-[32px] text-xs rounded-[12px] gap-1.5'
-      : 'px-4 py-2 min-h-[44px] sm:min-h-[38px] text-xs sm:text-sm rounded-[14px] gap-2';
+      ? 'px-3 py-1.5 min-h-[36px] sm:min-h-[32px] text-xs rounded-[6px] gap-1.5'
+      : 'px-4 py-2 min-h-[44px] sm:min-h-[36px] text-xs sm:text-sm rounded-[6px] gap-2';
 
   const variantCls =
     variant === 'primary'
-      ? 'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-foreground)] font-semibold border border-white/25 shadow-[var(--accent-glow)]'
+      ? 'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-foreground)] font-medium border border-transparent'
       : variant === 'danger'
-      ? 'bg-[var(--semantic-danger-bg)] hover:bg-red-500/20 text-[var(--semantic-danger-text)] font-semibold border border-[var(--semantic-danger-border)]'
+      ? 'bg-[var(--semantic-danger-bg)] hover:bg-red-500/15 text-[var(--semantic-danger-text)] font-medium border border-[var(--semantic-danger-border)]'
       : variant === 'ghost'
-      ? 'bg-transparent hover:bg-[var(--glass-surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] font-medium border border-transparent'
-      : 'bg-[var(--bg-surface-2)] hover:bg-[var(--glass-surface-hover)] text-[var(--text-primary)] font-semibold border border-[var(--glass-border-strong)] shadow-[var(--glass-specular-subtle)]';
+      ? 'bg-transparent hover:bg-[var(--glass-surface-hover)] text-[var(--text-muted)] hover:text-[var(--text-primary)] font-medium border border-transparent'
+      : 'bg-[var(--bg-surface-2)] hover:bg-[var(--glass-surface-subtle)] text-[var(--text-primary)] font-medium border border-[var(--glass-border-strong)]';
 
   return (
     <button
       {...rest}
-      className={`inline-flex items-center justify-center whitespace-nowrap shrink-0 spatial-press cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed transition-all ${sizeCls} ${variantCls} ${className}`}
+      className={`inline-flex items-center justify-center whitespace-nowrap shrink-0 spatial-press cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed transition-colors ${sizeCls} ${variantCls} ${className}`}
     >
       {children}
     </button>
@@ -56,7 +56,7 @@ export const GlassButton: React.FC<GlassButtonProps> = ({
 /* Form Controls: GlassInput / GlassSelect / GlassTextarea                    */
 /* -------------------------------------------------------------------------- */
 const controlBaseClass =
-  'w-full px-3.5 py-2 min-h-[42px] sm:min-h-[38px] text-sm bg-[var(--bg-surface-2)] text-[var(--text-primary)] placeholder:text-[var(--text-subtle)] border border-[var(--glass-border-strong)] rounded-[14px] shadow-[var(--glass-specular-subtle)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-all';
+  'w-full px-3 py-2 min-h-[42px] sm:min-h-[36px] text-sm bg-[var(--bg-surface-2)] text-[var(--text-primary)] placeholder:text-[var(--text-subtle)] border border-[var(--glass-border-strong)] rounded-[6px] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-soft)] transition-colors';
 
 export const GlassInput: React.FC<
   React.InputHTMLAttributes<HTMLInputElement>
@@ -124,7 +124,7 @@ export function GlassSegmentedTabs<T extends string>({
 }) {
   return (
     <div
-      className={`inline-flex items-center p-1 rounded-[16px] bg-[var(--glass-surface-subtle)] border border-[var(--glass-border)] shadow-[var(--glass-specular-subtle)] gap-1 ${className}`}
+      className={`inline-flex items-center p-0.5 rounded-[8px] bg-[var(--glass-surface-subtle)] border border-[var(--glass-border)] gap-0.5 ${className}`}
     >
       {items.map((item) => {
         const active = item.id === value;
@@ -133,9 +133,9 @@ export function GlassSegmentedTabs<T extends string>({
             key={item.id}
             type="button"
             onClick={() => onChange(item.id)}
-            className={`px-3 py-1.5 min-h-[34px] text-xs font-semibold rounded-[12px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-3 py-1.5 min-h-[32px] text-xs font-medium rounded-[6px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               active
-                ? 'bg-[var(--bg-surface-2)] text-[var(--accent-primary)] shadow-[var(--shadow-glass)] border border-[var(--glass-border)]'
+                ? 'bg-[var(--bg-surface-2)] text-[var(--text-primary)] font-semibold border border-[var(--glass-border-strong)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
             }`}
           >
@@ -169,7 +169,7 @@ export const GlassModal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto bg-[var(--glass-overlay-scrim)] backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto bg-[var(--glass-overlay-scrim)] backdrop-blur-[2px]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -193,14 +193,14 @@ export const GlassEmptyState: React.FC<{
   actionLabel?: string;
   onAction?: () => void;
 }> = ({ icon, title, description, actionLabel, onAction }) => (
-  <div className="glass-panel-subtle p-8 sm:p-10 text-center flex flex-col items-center justify-center gap-3 rounded-[24px]">
+  <div className="glass-panel-subtle p-8 sm:p-10 text-center flex flex-col items-center justify-center gap-3 rounded-[8px]">
     {icon && (
-      <div className="w-12 h-12 rounded-[16px] bg-[var(--accent-soft)] border border-[var(--accent-soft-border)] flex items-center justify-center text-[var(--accent-primary)]">
+      <div className="w-11 h-11 rounded-[8px] bg-[var(--bg-surface-2)] border border-[var(--glass-border)] flex items-center justify-center text-[var(--accent-primary)]">
         {icon}
       </div>
     )}
     <div className="space-y-1 max-w-md">
-      <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+      <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">
         {title}
       </h4>
       {description && (
@@ -227,12 +227,12 @@ export const GlassErrorState: React.FC<{
   actionLabel?: string;
   onAction?: () => void;
 }> = ({ title, description, actionLabel = '홈으로 돌아가기', onAction }) => (
-  <div className="glass-panel p-8 sm:p-10 text-center flex flex-col items-center justify-center gap-3.5 kinetic-enter">
-    <div className="w-12 h-12 rounded-[16px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] flex items-center justify-center text-[var(--semantic-warning-text)]">
-      <AlertTriangle className="w-6 h-6" />
+  <div className="glass-panel-subtle p-8 sm:p-10 text-center flex flex-col items-center justify-center gap-3.5 kinetic-enter rounded-[8px]">
+    <div className="w-11 h-11 rounded-[8px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] flex items-center justify-center text-[var(--semantic-warning-text)]">
+      <AlertTriangle className="w-5 h-5" />
     </div>
     <div className="space-y-1 max-w-md">
-      <h3 className="text-base font-bold text-[var(--text-primary)]">{title}</h3>
+      <h3 className="text-base font-semibold text-[var(--text-primary)]">{title}</h3>
       <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
         {description}
       </p>
@@ -252,14 +252,14 @@ export const GlassErrorState: React.FC<{
 export const GlassSkeleton: React.FC = () => (
   <div className="space-y-4 animate-pulse">
     <div className="glass-panel p-5 space-y-3">
-      <div className="h-5 w-48 rounded-lg bg-[var(--glass-border-strong)] opacity-45" />
-      <div className="h-3.5 w-72 rounded-lg bg-[var(--glass-border-strong)] opacity-30" />
+      <div className="h-5 w-48 rounded-[6px] bg-[var(--glass-border-strong)] opacity-45" />
+      <div className="h-3.5 w-72 rounded-[6px] bg-[var(--glass-border-strong)] opacity-30" />
     </div>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="glass-panel p-5 space-y-3">
-          <div className="h-4 w-32 rounded-lg bg-[var(--glass-border-strong)] opacity-40" />
-          <div className="h-28 w-full rounded-[14px] bg-[var(--glass-border-strong)] opacity-25" />
+          <div className="h-4 w-32 rounded-[6px] bg-[var(--glass-border-strong)] opacity-40" />
+          <div className="h-28 w-full rounded-[8px] bg-[var(--glass-border-strong)] opacity-25" />
         </div>
       ))}
     </div>
@@ -277,14 +277,14 @@ export const GlassToast: React.FC<{
 }> = ({ message, undoLabel = '실행취소', onUndo, onDismiss }) => {
   if (!message) return null;
   return (
-    <div className="fixed bottom-12 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 glass-panel-elevated rounded-full flex items-center gap-2.5 text-xs font-semibold text-[var(--text-primary)] border border-[var(--accent-soft-border)] shadow-[var(--shadow-dock)] kinetic-enter max-w-[92vw]">
+    <div className="fixed bottom-20 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 glass-panel-elevated rounded-[8px] flex items-center gap-2.5 text-xs font-medium text-[var(--text-primary)] border border-[var(--glass-border-strong)] shadow-[var(--shadow-dock)] kinetic-enter max-w-[92vw]">
       <CheckCircle2 className="w-4 h-4 text-[var(--accent-secondary)] shrink-0" />
       <span className="truncate">{message}</span>
       {onUndo && (
         <button
           type="button"
           onClick={onUndo}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] transition-colors cursor-pointer shrink-0 font-bold"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[var(--accent-soft)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-foreground)] transition-colors cursor-pointer shrink-0 font-semibold"
         >
           <Undo2 className="w-3 h-3" />
           <span>{undoLabel}</span>
@@ -294,7 +294,7 @@ export const GlassToast: React.FC<{
         type="button"
         onClick={onDismiss}
         aria-label="알림 닫기"
-        className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] cursor-pointer shrink-0"
+        className="p-1 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-hover)] cursor-pointer shrink-0"
       >
         <X className="w-3.5 h-3.5" />
       </button>
@@ -509,14 +509,14 @@ export const CommandPaletteModal: React.FC<{
                     item.onSelect();
                     onClose();
                   }}
-                  className={`w-full px-3.5 py-2.5 rounded-[14px] flex items-center justify-between text-left transition-colors cursor-pointer ${
+                  className={`w-full px-3 py-2 rounded-[6px] flex items-center justify-between text-left transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-soft-border)]'
                       : 'text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Sparkles className="w-3.5 h-3.5 shrink-0 opacity-75" />
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-65" />
                     <div className="min-w-0">
                       <div className="text-xs sm:text-sm font-semibold truncate">
                         {item.label}

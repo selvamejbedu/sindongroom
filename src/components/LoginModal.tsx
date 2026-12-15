@@ -166,7 +166,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="닫기"
-          className="p-2 rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
+          className="p-2 rounded-[6px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-surface-subtle)] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -179,7 +179,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             type="button"
             disabled={loading}
             onClick={handleExecuteGoogleLogin}
-            className="w-full py-3 px-4 min-h-[44px] bg-[var(--bg-surface-2)] hover:bg-[var(--glass-surface-hover)] border border-[var(--glass-border-strong)] hover:border-[var(--accent-primary)] rounded-[16px] text-sm font-bold text-[var(--text-primary)] flex items-center justify-center gap-3 transition-all shadow-[var(--glass-specular-subtle)] spatial-press cursor-pointer group disabled:opacity-50"
+            className="w-full py-2.5 px-4 min-h-[44px] bg-[var(--bg-surface-2)] hover:bg-[var(--glass-surface-subtle)] border border-[var(--glass-border-strong)] hover:border-[var(--accent-primary)] rounded-[6px] text-sm font-semibold text-[var(--text-primary)] flex items-center justify-center gap-3 transition-colors spatial-press cursor-pointer group disabled:opacity-50"
           >
             <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
               <path
@@ -208,7 +208,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
         {/* Diagnostic Error Notice */}
         {authError && (
-          <div className="p-4 rounded-[16px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] space-y-3">
+          <div className="p-4 rounded-[8px] bg-[var(--semantic-warning-bg)] border border-[var(--semantic-warning-border)] space-y-3">
             <div className="flex items-start gap-2.5">
               <AlertTriangle className="w-5 h-5 text-[var(--semantic-warning-text)] shrink-0 mt-0.5" />
               <div className="space-y-1">
@@ -262,7 +262,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   href={firebaseConsoleUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 w-full py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-[12px] text-xs font-bold transition-colors shadow-xs"
+                  className="inline-flex items-center justify-center gap-1.5 w-full py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-[6px] text-xs font-semibold transition-colors"
                 >
                   <span>Firebase 콘솔 Authorized Domains 설정 바로가기</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               선생님 성함으로 간편 시작
             </span>
           </div>
-          <form onSubmit={handleQuickLoginCustom} className="p-4 rounded-[18px] glass-panel-subtle space-y-3">
+          <form onSubmit={handleQuickLoginCustom} className="p-4 rounded-[8px] glass-panel-subtle space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-[11px] font-semibold text-[var(--text-primary)] mb-1">
